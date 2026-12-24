@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>リリィ特製レシピブック〜お嬢様とゆずが製本しました〜</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #fbf9f4;
+      --forest: #1f3b2c;
+      --forest-light: #2f5642;
+      --espresso: #4a3222;
+      --caramel: #8c5d3c;
+      --gold: #c5a367;
+      --ink: #241c17;
+      --muted: #6c5d53;
+      --border: #d8ccb8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(31, 59, 44, 0.08), transparent 40%),
+        radial-gradient(circle at 88% 90%, rgba(74, 50, 34, 0.1), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, var(--forest) 0%, #15281e 65%, var(--espresso) 100%);
+      color: #f8f4eb;
+      padding: 28px 20px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+    header h1 { margin: 0 0 6px; font-size: clamp(1.3rem, 3vw, 1.9rem); letter-spacing: 0.04em; }
+    header p { margin: 0; color: #e6dcc8; font-size: 0.92rem; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin: 20px 0; align-items: center;
+    }
+    input, textarea, select {
+      font: inherit;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    input[type="search"] { flex: 1 1 220px; }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: var(--forest); color: #f8f4eb; }
+    .btn-brown { background: var(--espresso); color: #f8f4eb; }
+    .btn-ghost { background: transparent; color: var(--espresso); border: 1.5px solid var(--border); }
+    .btn-danger { background: #7f2d2d; color: #fff; padding: 6px 10px; font-size: 0.85rem; }
+
+    .layout { display: grid; grid-template-columns: 1fr; gap: 22px; padding-bottom: 56px; }
+    @media (min-width: 820px) {
+      .layout { grid-template-columns: 350px 1fr; align-items: start; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(31, 59, 44, 0.06);
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      color: var(--forest);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 6px;
+    }
+    label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--espresso); margin: 10px 0 4px; }
+    textarea { width: 100%; min-height: 92px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .cards { display: grid; gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-left: 6px solid var(--forest);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card-top { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+    .card h3 { margin: 0; color: var(--forest); font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; font-size: 0.82rem; color: var(--muted); }
+    .tag {
+      background: rgba(31, 59, 44, 0.1);
+      color: var(--forest);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .pre { white-space: pre-line; font-size: 0.94rem; margin: 6px 0 0; }
+    .memo {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(140, 93, 60, 0.1);
+      border-left: 3px solid var(--caramel);
+      color: var(--espresso);
+      font-size: 0.9rem;
+    }
+    .empty { text-align: center; color: var(--muted); padding: 36px 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>リリィ特製レシピブック〜お嬢様とゆずが製本しました〜</h1>
+      <p>深緑と茶色のティーサロン仕様。追加したレシピはこの端末に自動保存されるわよ♡</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="レシピ名・材料・メモで検索..." />
+      <select id="categoryFilter">
+        <option value="">すべてのカテゴリ</option>
+        <option value="焼き菓子">焼き菓子</option>
+        <option value="失敗ログ・実験">失敗ログ・実験</option>
+        <option value="ドリンク">ドリンク</option>
+        <option value="その他">その他</option>
+      </select>
+      <button class="btn-brown" id="exportBtn" type="button">JSON書き出し</button>
+      <button class="btn-ghost" id="importBtn" type="button">JSON読み込み</button>
+      <input id="importFile" type="file" accept="application/json" hidden />
+      <button class="btn-ghost" id="resetBtn" type="button">初期レシピに戻す</button>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>新しいレシピを追加</h2>
+        <form id="recipeForm">
+          <label for="title">レシピ名</label>
+          <input id="title" required placeholder="例：黒猫クッキー" />
+
+          <div class="row">
+            <div>
+              <label for="category">カテゴリ</label>
+              <select id="category">
+                <option value="焼き菓子">焼き菓子</option>
+                <option value="失敗ログ・実験">失敗ログ・実験</option>
+                <option value="ドリンク">ドリンク</option>
+                <option value="その他">その他</option>
+              </select>
+            </div>
+            <div>
+              <label for="time">目安時間・温度</label>
+              <input id="time" placeholder="例：170℃ 12〜15分" />
+            </div>
+          </div>
+
+          <label for="ingredients">材料（1行に1つ）</label>
+          <textarea id="ingredients" required placeholder="無塩バター 50g&#10;ブラックココア 15g"></textarea>
+
+          <label for="steps">作り方（1行に1手順）</label>
+          <textarea id="steps" required placeholder="バターと粉糖を混ぜる&#10;焼く"></textarea>
+
+          <label for="memo">リリィ＆お嬢のメモ（失敗ログも歓迎）</label>
+          <textarea id="memo" placeholder="例：オーブンから目を離さないこと"></textarea>
+
+          <div style="margin-top: 14px; display: flex; gap: 8px;">
+            <button class="btn-primary" type="submit" style="flex: 1;">レシピ帳に追加</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="cards" id="recipeList"></section>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "lily_recipe_book_v1";
+    const DEFAULT_RECIPES = [
+      {
+        id: "black-cat-cookie",
+        title: "彼氏のハートをバッキュン！バレンタイン黒猫クッキー",
+        category: "焼き菓子",
+        time: "冷やし30分 / 170℃ 12〜15分",
+        ingredients: "無塩バター：50g（常温）\n粉糖：35g\n卵黄：1/2個分\n薄力粉：80g\nブラックココアパウダー：15g\nチョコチップ：20g（お好み）\nチョコペン（ホワイト・ピンク）",
+        steps: "常温バターと粉糖をふわっと混ぜる\n卵黄を混ぜ、薄力粉とブラックココアをさっくり合わせる\n冷蔵庫で30分休ませる\n3〜4mmに伸ばして猫型で抜き、170℃で12〜15分焼く\n粗熱が取れたらチョコペンでお顔を描く",
+        memo: "焼きすぎると苦味だけが残るわ。緑のシュシュのコンラッドベアくんと並べて撮影すると捗るわよ♡"
+      },
+      {
+        id: "karumeyaki-log",
+        title: "カルメ焼き（べっこう飴化・実験ログ）",
+        category: "失敗ログ・実験",
+        time: "火加減勝負",
+        ingredients: "砂糖\n水\n重曹（ほんの少し）",
+        steps: "火加減と混ぜるタイミングを間違えないよう祈る\n膨らまなかったら潔くべっこう飴として記録する",
+        memo: "お嬢様の「闇の隕石クッキー」と良い勝負になる伝説の実験枠。"
+      }
+    ];
+
+    function loadRecipes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_RECIPES);
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : structuredClone(DEFAULT_RECIPES);
+      } catch {
+        return structuredClone(DEFAULT_RECIPES);
+      }
+    }
+
+    let recipes = loadRecipes();
+
+    function saveAndRender() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const list = document.getElementById("recipeList");
+
+      const filtered = recipes.filter((r) => {
+        const matchCat = !cat || r.category === cat;
+        const hay = `${r.title} ${r.category} ${r.ingredients} ${r.steps} ${r.memo}`.toLowerCase();
+        return matchCat && (!q || hay.includes(q));
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="panel empty">該当するレシピが見つからないわ。左のフォームから追加してみてね♡</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map((r) => `
+        <article class="card">
+          <div class="card-top">
+            <h3>${escapeHtml(r.title)}</h3>
+            <button class="btn-danger" data-del="${escapeHtml(r.id)}" type="button">削除</button>
+          </div>
+          <div class="meta">
+            <span class="tag">${escapeHtml(r.category)}</span>
+            ${r.time ? `<span>目安：${escapeHtml(r.time)}</span>` : ""}
+          </div>
+          <strong>材料</strong>
+          <p class="pre">${escapeHtml(r.ingredients)}</p>
+          <strong style="display:block; margin-top:10px;">作り方</strong>
+          <p class="pre">${escapeHtml(r.steps)}</p>
+          ${r.memo ? `<div class="memo">メモ：${escapeHtml(r.memo)}</div>` : ""}
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("recipeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("title").value.trim();
+      const category = document.getElementById("category").value;
+      const time = document.getElementById("time").value.trim();
+      const ingredients = document.getElementById("ingredients").value.trim();
+      const steps = document.getElementById("steps").value.trim();
+      const memo = document.getElementById("memo").value.trim();
+      if (!title || !ingredients || !steps) return;
+
+      recipes.unshift({
+        id: "r_" + Date.now(),
+        title, category, time, ingredients, steps, memo
+      });
+      e.target.reset();
+      saveAndRender();
+    });
+
+    document.getElementById("recipeList").addEventListener("click", (e) => {
+      const id = e.target.dataset.del;
+      if (!id) return;
+      recipes = recipes.filter((r) => r.id !== id);
+      saveAndRender();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("categoryFilter").addEventListener("change", render);
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(recipes, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "lily-recipe-book.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    const importFile = document.getElementById("importFile");
+    document.getElementById("importBtn").addEventListener("click", () => importFile.click());
+    importFile.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (Array.isArray(data)) {
+          recipes = data;
+          saveAndRender();
+        }
+      } catch {
+        alert("JSONの読み込みに失敗したわ……！");
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      recipes = structuredClone(DEFAULT_RECIPES);
+      saveAndRender();
+    });
+
+    render();
+  </script>
+</body>
+</html>
