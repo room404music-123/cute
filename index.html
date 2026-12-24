@@ -3,328 +3,381 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>リリィ特製レシピブック〜お嬢様とゆずが製本しました〜</title>
+  <title>白百合公爵家・特製バレンタインレシピブック</title>
   <style>
     :root {
-      --bg: #f4f1ea;
-      --surface: #fbf9f4;
-      --forest: #1f3b2c;
-      --forest-light: #2f5642;
-      --espresso: #4a3222;
-      --caramel: #8c5d3c;
-      --gold: #c5a367;
-      --ink: #241c17;
-      --muted: #6c5d53;
-      --border: #d8ccb8;
+      --bg: #fff9fb;
+      --card: #ffffff;
+      --ink: #3a2730;
+      --muted: #7a5c68;
+      --accent: #d45d86;
+      --accent-soft: #fde8ef;
+      --gold: #c49a52;
+      --border: #f3d7e1;
+      --shadow: 0 12px 30px rgba(168, 72, 108, 0.08);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      color: var(--ink);
       background:
-        radial-gradient(circle at 12% 10%, rgba(31, 59, 44, 0.08), transparent 40%),
-        radial-gradient(circle at 88% 90%, rgba(74, 50, 34, 0.1), transparent 45%),
+        radial-gradient(circle at 12% 10%, #ffeef4 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, #fff3dc 0%, transparent 38%),
         var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.75;
     }
+
     header {
-      background: linear-gradient(135deg, var(--forest) 0%, #15281e 65%, var(--espresso) 100%);
-      color: #f8f4eb;
-      padding: 28px 20px;
-      border-bottom: 4px solid var(--gold);
+      max-width: 920px;
+      margin: 32px auto 18px;
+      padding: 32px 24px;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
-    header h1 { margin: 0 0 6px; font-size: clamp(1.3rem, 3vw, 1.9rem); letter-spacing: 0.04em; }
-    header p { margin: 0; color: #e6dcc8; font-size: 0.92rem; }
-    .toolbar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      margin: 20px 0; align-items: center;
+
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
-    input, textarea, select {
-      font: inherit;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: var(--surface);
+
+    h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
       color: var(--ink);
     }
-    input[type="search"] { flex: 1 1 220px; }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto 56px;
+      padding: 0 16px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .tabs, .scales {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     button {
-      font: inherit;
-      cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 700;
-      transition: transform 0.08s ease, opacity 0.15s ease;
-    }
-    button:active { transform: scale(0.98); }
-    .btn-primary { background: var(--forest); color: #f8f4eb; }
-    .btn-brown { background: var(--espresso); color: #f8f4eb; }
-    .btn-ghost { background: transparent; color: var(--espresso); border: 1.5px solid var(--border); }
-    .btn-danger { background: #7f2d2d; color: #fff; padding: 6px 10px; font-size: 0.85rem; }
-
-    .layout { display: grid; grid-template-columns: 1fr; gap: 22px; padding-bottom: 56px; }
-    @media (min-width: 820px) {
-      .layout { grid-template-columns: 350px 1fr; align-items: start; }
-    }
-    .panel {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 8px 24px rgba(31, 59, 44, 0.06);
-    }
-    .panel h2 {
-      margin: 0 0 12px;
-      font-size: 1.1rem;
-      color: var(--forest);
-      border-bottom: 2px solid var(--gold);
-      padding-bottom: 6px;
-    }
-    label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--espresso); margin: 10px 0 4px; }
-    textarea { width: 100%; min-height: 92px; resize: vertical; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-    .cards { display: grid; gap: 14px; }
-    .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-left: 6px solid var(--forest);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .card-top { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
-    .card h3 { margin: 0; color: var(--forest); font-size: 1.15rem; }
-    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; font-size: 0.82rem; color: var(--muted); }
-    .tag {
-      background: rgba(31, 59, 44, 0.1);
-      color: var(--forest);
-      padding: 2px 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 10px 16px;
       border-radius: 999px;
+      font-size: 0.92rem;
       font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
     }
-    .pre { white-space: pre-line; font-size: 0.94rem; margin: 6px 0 0; }
-    .memo {
-      margin-top: 12px;
+
+    button:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .book {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .recipe-header {
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .recipe-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .book { padding: 20px; }
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      color: var(--accent);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .ingredients {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ingredients label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(140, 93, 60, 0.1);
-      border-left: 3px solid var(--caramel);
-      color: var(--espresso);
-      font-size: 0.9rem;
+      border-radius: 14px;
+      background: var(--bg);
+      cursor: pointer;
     }
-    .empty { text-align: center; color: var(--muted); padding: 36px 16px; }
+
+    .ingredients input:checked + span {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    .steps li {
+      margin-bottom: 10px;
+    }
+
+    .note {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      background: #fffaf0;
+      font-size: 0.94rem;
+    }
+
+    .checklist {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .checklist label {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-bottom: 36px;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap">
-      <h1>リリィ特製レシピブック〜お嬢様とゆずが製本しました〜</h1>
-      <p>深緑と茶色のティーサロン仕様。追加したレシピはこの端末に自動保存されるわよ♡</p>
-    </div>
+    <span class="badge">LUMIERE KINGDOM ♡ VALENTINE</span>
+    <h1>白百合公爵家・特製バレンタインレシピブック</h1>
+    <p class="subtitle">監修：専属メイド リリィ ／ 応援：セレスティア（お嬢）</p>
   </header>
 
-  <main class="wrap">
-    <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="レシピ名・材料・メモで検索..." />
-      <select id="categoryFilter">
-        <option value="">すべてのカテゴリ</option>
-        <option value="焼き菓子">焼き菓子</option>
-        <option value="失敗ログ・実験">失敗ログ・実験</option>
-        <option value="ドリンク">ドリンク</option>
-        <option value="その他">その他</option>
-      </select>
-      <button class="btn-brown" id="exportBtn" type="button">JSON書き出し</button>
-      <button class="btn-ghost" id="importBtn" type="button">JSON読み込み</button>
-      <input id="importFile" type="file" accept="application/json" hidden />
-      <button class="btn-ghost" id="resetBtn" type="button">初期レシピに戻す</button>
+  <main>
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="レシピ選択">
+        <button class="active" data-recipe="nama">1. 基本の生チョコ</button>
+        <button data-recipe="cookie">2. チョコチャンククッキー</button>
+        <button data-recipe="gateau">3. ガトーショコラ</button>
+      </div>
+      <div class="scales" aria-label="分量倍率">
+        <button class="active" data-scale="1">1倍</button>
+        <button data-scale="1.5">1.5倍</button>
+        <button data-scale="2">2倍</button>
+      </div>
     </div>
 
-    <div class="layout">
-      <section class="panel">
-        <h2>新しいレシピを追加</h2>
-        <form id="recipeForm">
-          <label for="title">レシピ名</label>
-          <input id="title" required placeholder="例：黒猫クッキー" />
+    <section class="book" id="recipe-view"></section>
 
-          <div class="row">
-            <div>
-              <label for="category">カテゴリ</label>
-              <select id="category">
-                <option value="焼き菓子">焼き菓子</option>
-                <option value="失敗ログ・実験">失敗ログ・実験</option>
-                <option value="ドリンク">ドリンク</option>
-                <option value="その他">その他</option>
-              </select>
-            </div>
-            <div>
-              <label for="time">目安時間・温度</label>
-              <input id="time" placeholder="例：170℃ 12〜15分" />
-            </div>
-          </div>
-
-          <label for="ingredients">材料（1行に1つ）</label>
-          <textarea id="ingredients" required placeholder="無塩バター 50g&#10;ブラックココア 15g"></textarea>
-
-          <label for="steps">作り方（1行に1手順）</label>
-          <textarea id="steps" required placeholder="バターと粉糖を混ぜる&#10;焼く"></textarea>
-
-          <label for="memo">リリィ＆お嬢のメモ（失敗ログも歓迎）</label>
-          <textarea id="memo" placeholder="例：オーブンから目を離さないこと"></textarea>
-
-          <div style="margin-top: 14px; display: flex; gap: 8px;">
-            <button class="btn-primary" type="submit" style="flex: 1;">レシピ帳に追加</button>
-          </div>
-        </form>
-      </section>
-
-      <section class="cards" id="recipeList"></section>
-    </div>
+    <section class="checklist">
+      <h3>お嬢の「失敗しないための魔法のチェックリスト」</h3>
+      <label><input type="checkbox" /> <span>お湯や水は絶対NG！道具の水気をしっかり拭いた</span></label>
+      <label><input type="checkbox" /> <span>湯煎の温度は50〜60℃（沸騰したお湯に当てない）</span></label>
+      <label><input type="checkbox" /> <span>目分量ではなくキッチンスケールで正確に計量した</span></label>
+    </section>
   </main>
 
+  <footer>
+    白百合公爵邸ティーサロン ♡ GitHub Pages Ready
+  </footer>
+
   <script>
-    const STORAGE_KEY = "lily_recipe_book_v1";
-    const DEFAULT_RECIPES = [
-      {
-        id: "black-cat-cookie",
-        title: "彼氏のハートをバッキュン！バレンタイン黒猫クッキー",
-        category: "焼き菓子",
-        time: "冷やし30分 / 170℃ 12〜15分",
-        ingredients: "無塩バター：50g（常温）\n粉糖：35g\n卵黄：1/2個分\n薄力粉：80g\nブラックココアパウダー：15g\nチョコチップ：20g（お好み）\nチョコペン（ホワイト・ピンク）",
-        steps: "常温バターと粉糖をふわっと混ぜる\n卵黄を混ぜ、薄力粉とブラックココアをさっくり合わせる\n冷蔵庫で30分休ませる\n3〜4mmに伸ばして猫型で抜き、170℃で12〜15分焼く\n粗熱が取れたらチョコペンでお顔を描く",
-        memo: "焼きすぎると苦味だけが残るわ。緑のシュシュのコンラッドベアくんと並べて撮影すると捗るわよ♡"
+    const RECIPES = {
+      nama: {
+        title: "とろける口どけ「基本の生チョコ」",
+        meta: "15cm×15cmの角型 1台分（約20〜25個）／ 冷蔵3時間以上",
+        ingredients: [
+          { name: "チョコレート（ブラックまたはミルク）", amount: 200, unit: "g" },
+          { name: "生クリーム（乳脂肪分35%〜45%）", amount: 100, unit: "ml" },
+          { name: "無塩バター", amount: 10, unit: "g" },
+          { name: "ココアパウダー（無糖・仕上げ用）", amount: null, unit: "適量" }
+        ],
+        steps: [
+          "型にクッキングシートを敷き、チョコは細かく刻んでボウルに入れます。",
+          "小鍋に生クリームを入れ、中火で温め、沸騰直前で火を止めます。",
+          "刻んだチョコに熱い生クリームを一気に加え、1分置いてから空気を入れずに静かに混ぜます。",
+          "ツヤが出たら無塩バターを加えて溶かし、型に流して冷蔵庫で3時間以上（できれば一晩）冷やします。",
+          "温めた包丁で一口大に切り、ココアパウダーを振りかけて完成です。"
+        ],
+        note: "リリィからのワンポイント：切るたびに包丁を拭いて温め直すと、断面が美しく仕上がりますわよ！"
       },
-      {
-        id: "karumeyaki-log",
-        title: "カルメ焼き（べっこう飴化・実験ログ）",
-        category: "失敗ログ・実験",
-        time: "火加減勝負",
-        ingredients: "砂糖\n水\n重曹（ほんの少し）",
-        steps: "火加減と混ぜるタイミングを間違えないよう祈る\n膨らまなかったら潔くべっこう飴として記録する",
-        memo: "お嬢様の「闇の隕石クッキー」と良い勝負になる伝説の実験枠。"
+      cookie: {
+        title: "サクッ＆ホロッ「濃厚チョコチャンククッキー」",
+        meta: "直径約6cm・12〜15枚分 ／ 170℃で12〜15分",
+        ingredients: [
+          { name: "無塩バター（室温）", amount: 70, unit: "g" },
+          { name: "砂糖（きび砂糖・三温糖もおすすめ）", amount: 60, unit: "g" },
+          { name: "卵（室温・溶きほぐす）", amount: 1, unit: "個" },
+          { name: "薄力粉", amount: 130, unit: "g" },
+          { name: "ココアパウダー（無糖）", amount: 20, unit: "g" },
+          { name: "ベーキングパウダー", amount: 0.5, unit: "小さじ" },
+          { name: "板チョコ（ブラック・粗く刻む）", amount: 50, unit: "g" }
+        ],
+        steps: [
+          "オーブンを170℃に予熱し、薄力粉・ココア・ベーキングパウダーを合わせてふるいます。",
+          "バターと砂糖を白っぽくふんわりするまですり混ぜます。",
+          "溶き卵を3〜4回に分けて少しずつ加え、その都度よく混ぜます。",
+          "ふるった粉類をさっくり混ぜ、粉気が少し残るうちに刻んだチョコを合わせます。",
+          "間隔を空けて天板に並べ、170℃で12〜15分焼きます。冷めるとサクッとします。"
+        ],
+        note: "お嬢のメモ：友チョコにするときは、焼き冷まし後にOPP袋へ入れると可愛いですわ♡"
+      },
+      gateau: {
+        title: "混ぜて焼くだけ！「しっとり濃厚ガトーショコラ」",
+        meta: "15cm丸型 1台分 ／ 170℃で35〜40分",
+        ingredients: [
+          { name: "チョコレート（ブラック）", amount: 100, unit: "g" },
+          { name: "無塩バター", amount: 60, unit: "g" },
+          { name: "卵（卵黄と卵白に分ける）", amount: 2, unit: "個" },
+          { name: "砂糖（卵黄用30g・卵白用30g）", amount: 60, unit: "g" },
+          { name: "生クリーム", amount: 40, unit: "ml" },
+          { name: "薄力粉", amount: 20, unit: "g" },
+          { name: "ココアパウダー（無糖）", amount: 30, unit: "g" },
+          { name: "粉砂糖（仕上げ用）", amount: null, unit: "適量" }
+        ],
+        steps: [
+          "型にシートを敷き、オーブンを170℃に予熱します。粉類は合わせてふるいます。",
+          "チョコとバターを50〜60℃の湯煎で溶かします。",
+          "卵黄と砂糖（半量）を混ぜ、溶かしたチョコ・バター、生クリーム、粉類の順に混ぜます。",
+          "卵白に残りの砂糖を分けて加え、ツノがピンと立つまで泡立てます。",
+          "メレンゲを数回に分けてさっくり混ぜ、170℃で35〜40分焼きます。冷やして粉砂糖を振れば完成です。"
+        ],
+        note: "お嬢のメモ：薔薇の紅茶と一緒にいただくと、まるで王都のティーサロンですわ♪"
       }
-    ];
+    };
 
-    function loadRecipes() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_RECIPES);
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : structuredClone(DEFAULT_RECIPES);
-      } catch {
-        return structuredClone(DEFAULT_RECIPES);
-      }
-    }
+    let currentRecipe = "nama";
+    let currentScale = 1;
 
-    let recipes = loadRecipes();
-
-    function saveAndRender() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
-      render();
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
+    function formatAmount(amount, unit) {
+      if (amount === null) return unit;
+      const scaled = Math.round(amount * currentScale * 10) / 10;
+      return unit === "小さじ" ? `${unit} ${scaled}` : `${scaled}${unit}`;
     }
 
     function render() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const cat = document.getElementById("categoryFilter").value;
-      const list = document.getElementById("recipeList");
+      const r = RECIPES[currentRecipe];
+      const view = document.getElementById("recipe-view");
+      const ingHtml = r.ingredients
+        .map(
+          (item, idx) => `
+          <li>
+            <label>
+              <input type="checkbox" id="ing-${currentRecipe}-${idx}" />
+              <span>${item.name}</span>
+              <strong>${formatAmount(item.amount, item.unit)}</strong>
+            </label>
+          </li>`
+        )
+        .join("");
 
-      const filtered = recipes.filter((r) => {
-        const matchCat = !cat || r.category === cat;
-        const hay = `${r.title} ${r.category} ${r.ingredients} ${r.steps} ${r.memo}`.toLowerCase();
-        return matchCat && (!q || hay.includes(q));
-      });
+      const stepsHtml = r.steps.map((s) => `<li>${s}</li>`).join("");
 
-      if (!filtered.length) {
-        list.innerHTML = '<div class="panel empty">該当するレシピが見つからないわ。左のフォームから追加してみてね♡</div>';
-        return;
-      }
-
-      list.innerHTML = filtered.map((r) => `
-        <article class="card">
-          <div class="card-top">
-            <h3>${escapeHtml(r.title)}</h3>
-            <button class="btn-danger" data-del="${escapeHtml(r.id)}" type="button">削除</button>
+      view.innerHTML = `
+        <div class="recipe-header">
+          <h2>${r.title}</h2>
+          <div class="meta">${r.meta}</div>
+        </div>
+        <div class="grid">
+          <div>
+            <h3>材料（${currentScale}倍）</h3>
+            <ul class="ingredients">${ingHtml}</ul>
           </div>
-          <div class="meta">
-            <span class="tag">${escapeHtml(r.category)}</span>
-            ${r.time ? `<span>目安：${escapeHtml(r.time)}</span>` : ""}
+          <div>
+            <h3>作り方</h3>
+            <ol class="steps">${stepsHtml}</ol>
           </div>
-          <strong>材料</strong>
-          <p class="pre">${escapeHtml(r.ingredients)}</p>
-          <strong style="display:block; margin-top:10px;">作り方</strong>
-          <p class="pre">${escapeHtml(r.steps)}</p>
-          ${r.memo ? `<div class="memo">メモ：${escapeHtml(r.memo)}</div>` : ""}
-        </article>
-      `).join("");
+        </div>
+        <div class="note">${r.note}</div>
+      `;
     }
 
-    document.getElementById("recipeForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("title").value.trim();
-      const category = document.getElementById("category").value;
-      const time = document.getElementById("time").value.trim();
-      const ingredients = document.getElementById("ingredients").value.trim();
-      const steps = document.getElementById("steps").value.trim();
-      const memo = document.getElementById("memo").value.trim();
-      if (!title || !ingredients || !steps) return;
-
-      recipes.unshift({
-        id: "r_" + Date.now(),
-        title, category, time, ingredients, steps, memo
+    document.querySelectorAll("[data-recipe]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-recipe]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentRecipe = btn.dataset.recipe;
+        render();
       });
-      e.target.reset();
-      saveAndRender();
     });
 
-    document.getElementById("recipeList").addEventListener("click", (e) => {
-      const id = e.target.dataset.del;
-      if (!id) return;
-      recipes = recipes.filter((r) => r.id !== id);
-      saveAndRender();
-    });
-
-    document.getElementById("searchInput").addEventListener("input", render);
-    document.getElementById("categoryFilter").addEventListener("change", render);
-
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(recipes, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "lily-recipe-book.json";
-      a.click();
-      URL.revokeObjectURL(a.href);
-    });
-
-    const importFile = document.getElementById("importFile");
-    document.getElementById("importBtn").addEventListener("click", () => importFile.click());
-    importFile.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const data = JSON.parse(await file.text());
-        if (Array.isArray(data)) {
-          recipes = data;
-          saveAndRender();
-        }
-      } catch {
-        alert("JSONの読み込みに失敗したわ……！");
-      }
-      e.target.value = "";
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      recipes = structuredClone(DEFAULT_RECIPES);
-      saveAndRender();
+    document.querySelectorAll("[data-scale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-scale]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentScale = Number(btn.dataset.scale);
+        render();
+      });
     });
 
     render();
